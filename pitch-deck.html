@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MatchKey — Shark Tank Pitch Deck</title>
+<style>
+  :root {
+    --brand: #0F766E;
+    --accent: #F59E0B;
+    --near-black: #0C0A09;
+    --off-white: #FAFAF9;
+    --muted: #78716C;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #292524;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+  .deck {
+    width: 1280px; height: 720px;
+    position: relative; overflow: hidden;
+    background: var(--off-white);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .slide {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    padding: 60px 80px;
+  }
+  .slide.active { display: flex; }
+  .slide.hero { background: linear-gradient(135deg, #0C0A09 0%, #1C1917 50%, #292524 100%); color: var(--off-white); }
+  .slide.light { background: #F5F3F0; }
+
+  h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; }
+  h2 { font-size: 28px; font-weight: 700; color: var(--near-black); margin-bottom: 16px; }
+  h3 { font-size: 18px; font-weight: 600; color: var(--near-black); }
+  p, li { font-size: 17px; line-height: 1.6; color: var(--muted); }
+  .tagline { font-size: 20px; color: #A8A29E; margin-top: 12px; line-height: 1.5; }
+  .brand-text { color: var(--brand); }
+  .accent-text { color: var(--accent); }
+
+  .btn { display: inline-block; padding: 14px 40px; font-size: 16px; font-weight: 600; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--brand), #14B8A6); color: #fff; cursor: pointer; box-shadow: 0 4px 24px rgba(15,118,110,0.35); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 20px; background: rgba(15,118,110,0.15); color: #5EEAD4; font-size: 14px; font-weight: 500; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+  .stat-card { background: #fff; padding: 24px; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; }
+  .stat-num { font-size: 32px; font-weight: 700; color: var(--brand); }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  .flow-row { display: flex; gap: 24px; margin-top: 24px; }
+  .flow-card { flex: 1; background: #fff; padding: 28px; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .flow-step { width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+
+  .app-screen { background: #1C1917; border-radius: var(--radius); padding: 24px; color: var(--off-white); margin-top: 16px; }
+  .app-screen h4 { font-size: 20px; margin-bottom: 8px; }
+  .app-screen .mock-input { background: #292524; border: 1px solid #44403C; border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px; color: #A8A29E; }
+  .app-screen .mock-btn { display: inline-block; padding: 10px 28px; border-radius: 12px; background: var(--brand); color: #fff; font-size: 14px; font-weight: 600; margin-top: 8px; }
+
+  .match-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px; }
+  .match-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+  .match-party { flex: 1; }
+  .verification-checks { margin-top: 12px; }
+  .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; color: var(--near-black); }
+
+  .page-indicator { position: absolute; bottom: 24px; right: 40px; font-size: 13px; color: var(--muted); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 16px; }
+  .nav-card { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .nav-icon { font-size: 24px; }
+  .footer-note { margin-top: auto; font-size: 13px; color: #A8A29E; text-align: center; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- Slide 1: Title -->
+  <div class="slide hero active">
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; align-items: center;">
+      <svg width="64" height="64" viewBox="0 0 48 48" fill="none" style="margin-bottom: 20px;">
+        <circle cx="24" cy="24" r="22" stroke="#0F766E" strokeWidth="3" fill="none"/>
+        <path d="M16 24L21 29L32 18" stroke="#0F766E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="24" cy="24" r="8" stroke="#F59E0B" strokeWidth="2" fill="none" strokeDasharray="4 3"/>
+      </svg>
+      <h1 style="color:#FAFAF9">MatchKey</h1>
+      <p class="tagline">Every organ allocation carries cryptographic proof.<br>No committee can override the result.</p>
+      <div style="display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; justify-content:center;">
+        <span class="chip">✓ Verifiable matches</span>
+        <span class="chip">✓ Encrypted patient data</span>
+        <span class="chip">✓ Zero-trust policy engine</span>
+      </div>
+      <p style="margin-top:32px; color:#57534E; font-size:14px;">Powered by TideCloak · No god-mode admin key exists</p>
+    </div>
+    <div class="page-indicator">1 / 6</div>
+  </div>
+
+  <!-- Slide 2: Problem -->
+  <div class="slide light">
+    <h2>The Problem</h2>
+    <div style="display:flex; gap:40px; margin-top:40px;">
+      <div style="flex:1">
+        <h3 style="color:var(--brand); margin-bottom:12px;">4,000 deaths per year</h3>
+        <p>Americans die waiting for a kidney — not from a shortage, but because the matching system runs on a single, unaccountable authority: the <strong>transplant selection committee</strong>.</p>
+        <ul style="margin-top:20px; list-style:none; padding:0;">
+          <li style="margin-bottom:10px;">⚠️ A dozen people in a room decide who lives</li>
+          <li style="margin-bottom:10px;">⚠️ Deliberations are confidential, criteria subjective</li>
+          <li style="margin-bottom:10px;">⚠️ No audit trail anyone outside the hospital can verify</li>
+          <li style="margin-bottom:10px;">⚠️ The system runs on <strong>trust in people with zero structural accountability</strong></li>
+        </ul>
+      </div>
+      <div style="flex:1; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:32px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="36" stroke="#EF4444" strokeWidth="3" fill="none"/>
+          <path d="M28 40L35 47L52 30" stroke="#78716C" strokeWidth="3" strokeLinecap="round"/>
+          <text x="40" y="62" textAnchor="middle" fill="#EF4444" font-size="10" font-weight="600">?</text>
+        </svg>
+        <p style="text-align:center; font-size:15px; margin-top:16px; color:var(--muted);">Who watches the committee?</p>
+      </div>
+    </div>
+    <div class="page-indicator">2 / 6</div>
+  </div>
+
+  <!-- Slide 3: Solution -->
+  <div class="slide light">
+    <h2>The Solution</h2>
+    <p style="margin-bottom:24px;">MatchKey: a transplant matching platform where the matching engine is <strong>ownerless</strong> — policy decides, not people.</p>
+    <div class="flow-row">
+      <div class="flow-card">
+        <div class="flow-step">1</div>
+        <h3>Encrypt & Register</h3>
+        <p style="font-size:14px;">Patient profiles encrypted under their own identity — the server <em>cannot read them</em>.</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-step">2</div>
+        <h3>Submit & Match</h3>
+        <p style="font-size:14px;">Donors enter the pool. Matching engine runs under published, immutable policy.</p>
+      </div>
+      <div class="flow-card">
+        <div class="flow-step">3</div>
+        <h3>Attest & Prove</h3>
+        <p style="font-size:14px;">M-of-N validators attest. Anyone can verify the match independently.</p>
+      </div>
+    </div>
+    <div style="margin-top:24px; background:rgba(15,118,110,0.08); padding:20px; border-radius:var(--radius);">
+      <p style="font-size:16px; color:var(--brand); font-weight:600;">The authority to decide "who lives" no longer belongs to anyone.</p>
+    </div>
+    <div class="page-indicator">3 / 6</div>
+  </div>
+
+  <!-- Slide 4: Why TideCloak (centerpiece) -->
+  <div class="slide light">
+    <h2>Why This Takes TideCloak</h2>
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:20px; margin-top:24px;">
+      <div style="background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:24px;">
+        <div style="font-size:28px; margin-bottom:8px;">🔐</div>
+        <h3>doEncrypt / doDecrypt</h3>
+        <p style="font-size:14px;">Every patient profile encrypted under identity. Server physically cannot read it. <em>"We literally can't see your data"</em> — and that's the whole pitch.</p>
+      </div>
+      <div style="background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:24px;">
+        <div style="font-size:28px; margin-bottom:8px;">📋</div>
+        <h3>IAMService.doEncrypt</h3>
+        <p style="font-size:14px;">Matches sealed under org policy. M-of-N quorum required. No single person holds a key that can forge a match.</p>
+      </div>
+      <div style="background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:24px;">
+        <div style="font-size:28px; margin-bottom:8px;">🔗</div>
+        <h3>DPoP-bound tokens</h3>
+        <p style="font-size:14px;">Every session bound to a device key. A stolen token is inert. Token theft cannot be a game-over event in life-and-death decisions.</p>
+      </div>
+    </div>
+    <div style="margin-top:24px; background:var(--near-black); color:var(--off-white); padding:20px 24px; border-radius:var(--radius);">
+      <p style="color:#5EEAD4; font-weight:600; font-size:16px;">Without TideCloak, you'd need a trusted custodian to hold the keys. Here, there is no custodian — only policy. That's the breakthrough.</p>
+    </div>
+    <div class="page-indicator">4 / 6</div>
+  </div>
+
+  <!-- Slide 5: App Screens -->
+  <div class="slide light">
+    <h2>Built & Working</h2>
+    <div class="two-col">
+      <div class="app-screen">
+        <h4>🏠 Dashboard</h4>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+          <div style="background:#292524; border-radius:8px; padding:12px; text-align:center;"><div style="font-size:20px; font-weight:700; color:var(--brand);">3</div><div style="font-size:11px; color:#78716C;">Patients</div></div>
+          <div style="background:#292524; border-radius:8px; padding:12px; text-align:center;"><div style="font-size:20px; font-weight:700; color:var(--brand);">2</div><div style="font-size:11px; color:#78716C;">Donors</div></div>
+        </div>
+        <div style="color:#A8A29E; font-size:13px;">Actions: Register Patient · Submit Donor · View Matches · Validate · Verify</div>
+      </div>
+      <div class="app-screen">
+        <h4>🔗 Verified Match</h4>
+        <div class="match-row">
+          <div class="match-party"><div style="font-size:11px;color:#78716C;">DONOR</div><div style="font-weight:600;">Sarah Chen</div></div>
+          <span style="color:var(--brand);">→</span>
+          <div class="match-party"><div style="font-size:11px;color:#78716C;">RECIPIENT</div><div style="font-weight:600;">Michael Torres</div></div>
+        </div>
+        <div class="verification-checks">
+          <div class="check-row"><span style="color:var(--brand);">✓</span> Proof signature valid</div>
+          <div class="check-row"><span style="color:var(--brand);">✓</span> Blood type compatible</div>
+          <div class="check-row"><span style="color:var(--brand);">✓</span> Policy quorum (2/3)</div>
+        </div>
+        <div style="margin-top:8px; background:#292524; padding:6px 10px; border-radius:6px; font-size:11px; color:var(--brand); font-family:monospace;">tide-proof:m0abc12345:x8f2a1:y3b7c9</div>
+      </div>
+    </div>
+    <p style="margin-top:24px; text-align:center; font-weight:600;">Five working feature pages · Forms fill & submit · Results visible · Tide wired end-to-end</p>
+    <div class="page-indicator">5 / 6</div>
+  </div>
+
+  <!-- Slide 6: Why Now / Who It's For -->
+  <div class="slide hero" style="justify-content:center; text-align:center;">
+    <h1 style="color:#FAFAF9; font-size:36px;">Why Now?</h1>
+    <p class="tagline" style="max-width:700px; margin:16px auto 32px;">
+      Public trust in organ allocation is collapsing. Every year, another scandal surfaces.
+      The primitives that make ownerless, provable matching possible didn't exist five years ago.
+      <strong style="color:#5EEAD4;">TideCloak makes it possible today.</strong>
+    </p>
+    <div style="display:flex; gap:24px; justify-content:center;">
+      <div style="text-align:center;"><div style="font-size:40px; font-weight:700; color:var(--brand);">100K+</div><div style="color:#A8A29E; font-size:14px;">Waitlist patients</div></div>
+      <div style="text-align:center;"><div style="font-size:40px; font-weight:700; color:var(--accent);">4,000</div><div style="color:#A8A29E; font-size:14px;">Preventable deaths/year</div></div>
+      <div style="text-align:center;"><div style="font-size:40px; font-weight:700; color:#5EEAD4;">0</div><div style="color:#A8A29E; font-size:14px;">God-mode admin keys</div></div>
+    </div>
+    <p style="margin-top:40px; color:#A8A29E; font-size:16px; max-width:600px; margin-left:auto; margin-right:auto;">
+      For patients, families, donors, regulators — anyone who believes that who lives and who dies
+      should be decided by <strong>transparent, auditable rules</strong>, not by a dozen people in a room.
+    </p>
+    <div class="page-indicator">6 / 6</div>
+  </div>
+
+</div>
+
+<script>
+  // Simple deck rotation — click anywhere to advance
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  document.getElementById('deck').addEventListener('click', () => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  });
+</script>
+</body>
+</html>
